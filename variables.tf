@@ -37,11 +37,11 @@ variable "managedby" {
   description = "ManagedBy, eg 'opsstation'."
 }
 
-variable "tags" {
-  type        = map(any)
-  default     = {}
-  description = "Additional tags (e.g. map(`BusinessUnit`,`XYZ`)."
-}
+#variable "tags" {
+#  type        = map(any)
+#  default     = {}
+#  description = "Additional tags (e.g. map(`BusinessUnit`,`XYZ`)."
+#}
 
 # Module      : ALB
 # Description : Terraform ALB module variables.

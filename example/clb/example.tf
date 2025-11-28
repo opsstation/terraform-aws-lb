@@ -22,9 +22,7 @@ module "vpc" {
 
 module "public_subnets" {
   source             = "git::https://github.com/opsstation/terraform-aws-subnet.git?ref=v1.0.0"
-  name               = local.name
-  environment        = local.environment
-  availability_zones = ["us-east-1a", "us-east-1b"]
+  availability_zones = ["us-east-1b", "us-east-1c"]
   type               = "public"
   vpc_id             = module.vpc.id
   cidr_block         = module.vpc.vpc_cidr_block
@@ -79,7 +77,7 @@ module "ec2" {
   instance_type               = "t2.nano"
   monitoring                  = false
   tenancy                     = "default"
-  public_key                  = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDWdZXx5WsXHQbKhRrunupZe6gayxaGLaIAtwz+xcN7Ln3DvyHJPv56IGeFjc6DPJEwavtXugD+ndVkctRlRpmg5xFek1I4+FNhqmTiVqn6DN+cNkdMEBVm8ILo8+AY8WKDuJUVxR+d2AmaBCL8EGfpMAFA1AHEpgceKq3nJbKvHlxf6obVG1uSfNR5HNvIFfq85EGSUmjY3Z6sXV4Uy201+tU6yRpu5Y0lj/jMC3i8ulXFu1245o4lNDjjUQQh4c2bGLi0L3/CDOHCFeBJaxUWC9yo18LgIv+m4YpSsRIWu014keIrJO4O+vyoybTCVSLl9kWOs8wSXjrg1zqg5VqE/w5XqI+C3Wcrf4aTDJ17oFm1UCVmtpUbHNvd3DoXInozkxk6FRAQGWz4Ni0cZrvFF6QCH5dU+xy96VNIDP9t/iwlWO86/AbLEWOrr1HSaaVujswdTHfw8kferyJuhAd20t9kNgGc2k7hsbaRNbbykP8KhJeHoDIBFILQVWXhgFc= manoj@manoj"
+  public_key                  = "ssh-rsa AAAAB3NzaC1yc2EAArfghgfdsdfggfdstyfdxfdtfgfxfcxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxTdhEQnGFCFtbg+NPQ== opsstation@opsstation"
   subnet_ids                  = tolist(module.public_subnets.public_subnet_id)
   iam_instance_profile        = module.iam-role.name
   assign_eip_address          = true

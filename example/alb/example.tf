@@ -21,8 +21,6 @@ module "vpc" {
 
 module "subnet" {
   source             = "git::https://github.com/opsstation/terraform-aws-subnet.git?ref=v1.0.0"
-  name               = local.name
-  environment        = local.environment
   availability_zones = ["us-east-1b", "us-east-1c"]
   type               = "public"
   vpc_id             = module.vpc.id
@@ -71,7 +69,7 @@ module "ec2" {
   vpc_id                      = module.vpc.id
   ssh_allowed_ip              = ["0.0.0.0/0"]
   ssh_allowed_ports           = [22]
-  public_key                  = "ssh-rsa AAAAB3NzaC1yc2ExxxxxxxxxxxxxxxxxxxxxxxxxxxAAAADAQABAAABgQ"
+  public_key                  = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDhO7EpxxxxxxxxxxxxxxxxxxxxxxxxkyvNOP/e8TdhEQnGFCFtbg+NPQ== opsstation@opsstation"
   instance_count              = 2
   ami                         = "ami-0fc5d935ebf8bc3bc"
   instance_type               = "t2.nano"
